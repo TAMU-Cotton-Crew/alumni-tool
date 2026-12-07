@@ -14,6 +14,12 @@ export const TAMU_DEGREES = [
   "Agricultural Economics (B.S.)",
   "Agricultural Education (B.S.)",
   "Agricultural Leadership and Development (B.S.)",
+  "Agricultural Engineering (B.S.)",
+    "Agricultural Engineering (M.S.)",
+    "Agricultural Engineering (M.Eng.)",
+    "Agricultural Engineering (Ph.D.)",
+    "Agircultural Mechanics (B.S.)",
+    "Agricultural Mechanics (M.S.)",
   // Currently Storing title without prefix.
   // Agriculture & Life Sciences
   "Agribusiness (B.S.)",

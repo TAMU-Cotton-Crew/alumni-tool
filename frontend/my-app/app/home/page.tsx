@@ -4,6 +4,15 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { fetchJson } from "@/lib/api";
 
+// "Open profile →" style link at the bottom of each menu card
+function Go({ label }: { label: string }) {
+  return (
+    <span className="mt-auto pt-5 font-bold text-maroon-700">
+      {label} <span className="inline-block transition group-hover:translate-x-1">→</span>
+    </span>
+  );
+}
+
 // Menu shown after logging in: choose where to go next
 export default function HomeMenu() {
   const router = useRouter();
@@ -47,69 +56,66 @@ export default function HomeMenu() {
   if (!ready) return null;
 
   const cardClass =
-    "block w-full rounded-xl border-2 border-gray-200 shadow-md p-6 text-left hover:border-maroon-700 hover:shadow-lg transition";
+    "card group flex flex-col !p-7 transition hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(0,0,0,0.16)]";
 
   return (
-    <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center text-maroon-700 mb-2">
+    <main className="flex-1 px-4 py-14">
+      <div className="w-full max-w-4xl mx-auto">
+        <h1 className="page-title mb-4">
           {name ? `Welcome, ${name}` : "Welcome"}
         </h1>
-        <p className="text-lg text-gray-700 text-center mb-8">
+        <p className="page-lead text-center mb-10">
           Where would you like to go?
         </p>
 
-        <div className="flex flex-col gap-4">
+        <div className="grid gap-6 sm:grid-cols-2">
           <a href="/profile" className={cardClass}>
-            <p className="text-xl font-semibold text-gray-900">My Profile</p>
-            <p className="text-gray-600 mt-1">
+            <p className="card-title">My Profile</p>
+            <p className="card-hint mt-3">
               View and update your information.
             </p>
+            <Go label="Open profile" />
           </a>
 
           <a href="/portal" className={cardClass}>
-            <p className="text-xl font-semibold text-gray-900">
-              BAEN Community Portal
-            </p>
-            <p className="text-gray-600 mt-1">
+            <p className="card-title">BAEN Community Portal</p>
+            <p className="card-hint mt-3">
               Tell us what you&apos;re looking for and send a connection
               request to BAEN alumni and friends.
             </p>
+            <Go label="Go to portal" />
           </a>
 
           {isAlumni && (
-          <a href="/connections" className={cardClass}>
-            <p className="text-xl font-semibold text-gray-900">
-              BAEN Connections Proposals
-              {pendingCount > 0 && (
-                <span className="ml-2 inline-block rounded-full bg-maroon-700 px-2.5 py-0.5 text-sm font-semibold text-white align-middle">
-                  {pendingCount} new
-                </span>
-              )}
-            </p>
-            <p className="text-gray-600 mt-1">
-              Review connection requests and choose who to connect with.
-            </p>
-          </a>
+            <a href="/connections" className={cardClass}>
+              <p className="card-title">
+                BAEN Connections Proposals
+                {pendingCount > 0 && (
+                  <span className="ml-2 inline-block rounded-full bg-maroon-700 px-2.5 py-0.5 text-sm font-bold text-white align-middle">
+                    {pendingCount} new
+                  </span>
+                )}
+              </p>
+              <p className="card-hint mt-3">
+                Review connection requests and choose who to connect with.
+              </p>
+              <Go label="Review requests" />
+            </a>
           )}
 
           {isAdmin && (
             <a href="/admin" className={cardClass}>
-              <p className="text-xl font-semibold text-gray-900">
-                Admin Directory
-              </p>
-              <p className="text-gray-600 mt-1">
+              <p className="card-title">Admin Directory</p>
+              <p className="card-hint mt-3">
                 View and sort all alumni and student profiles.
               </p>
+              <Go label="Open directory" />
             </a>
           )}
         </div>
 
-        <div className="flex justify-center mt-10">
-          <button
-            onClick={handleLogout}
-            className="text-red-600 text-lg font-medium underline"
-          >
+        <div className="flex justify-center mt-12">
+          <button onClick={handleLogout} className="btn-outline">
             Log Out
           </button>
         </div>

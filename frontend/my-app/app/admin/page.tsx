@@ -115,7 +115,7 @@ export default function AdminPage() {
 
   if (loading) {
     return (
-      <main className="flex-1 flex items-center justify-center bg-white">
+      <main className="flex-1 flex items-center justify-center px-4 py-20">
         <p className="text-xl text-gray-700">Loading directory...</p>
       </main>
     );
@@ -123,41 +123,42 @@ export default function AdminPage() {
 
   if (error) {
     return (
-      <main className="flex-1 flex items-center justify-center bg-white">
+      <main className="flex-1 flex items-center justify-center px-4 py-20">
         <p className="text-xl text-red-600">{error}</p>
       </main>
     );
   }
 
   return (
-    <main className="flex-1 bg-white px-6 py-10">
-      <a href="/home" className="inline-block mb-4 text-maroon-700 underline font-medium">
+    <main className="flex-1 w-full max-w-7xl mx-auto px-6 py-12">
+      <a href="/home" className="link-back mb-6">
         ← Back to menu
       </a>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-maroon-700">Admin Directory</h1>
+      <div className="flex flex-wrap gap-4 justify-between items-start mb-6">
+        <h1 className="page-title-left">Admin Directory</h1>
         <button
           onClick={handleLogout}
-          className="text-lg font-medium text-maroon-700 underline"
+          className="btn-outline !px-6 !py-2 !text-base"
         >
           Log Out
         </button>
       </div>
 
-      <p className="text-gray-600 mb-4">
+      <p className="card-hint mb-4">
         {rows.length} {rows.length === 1 ? "person" : "people"} on file. Click a
         column heading to sort.
+        <span className="md:hidden"> Swipe the table sideways to see every column.</span>
       </p>
 
-      <div className="overflow-x-auto border-2 border-gray-200 rounded-md">
-        <table className="min-w-full text-left border-collapse">
+      <div className="overflow-x-auto rounded-2xl border border-black/5 shadow-[0_14px_40px_rgba(0,0,0,0.1)]">
+        <table className="min-w-full text-left border-collapse whitespace-nowrap md:whitespace-normal">
           <thead>
-            <tr className="bg-gray-100">
+            <tr className="bg-maroon-700">
               {COLUMNS.map((col) => (
                 <th
                   key={col.key}
                   onClick={() => handleSort(col.key)}
-                  className="cursor-pointer select-none px-4 py-3 text-base font-semibold text-gray-800 border-b-2 border-gray-300 hover:bg-gray-200"
+                  className="cursor-pointer select-none px-4 py-3 text-base font-bold text-white hover:bg-maroon-800"
                 >
                   {col.label}
                   {sortKey === col.key && (sortDir === "asc" ? " ▲" : " ▼")}
@@ -169,7 +170,7 @@ export default function AdminPage() {
             {sortedRows.map((row) => (
               <tr
                 key={row.id}
-                className="border-b border-gray-200 hover:bg-gray-50"
+                className="border-b border-gray-100 even:bg-gray-50/60 hover:bg-maroon-50"
               >
                 <td className="px-4 py-3 text-base text-gray-800">
                   {row.lastName}

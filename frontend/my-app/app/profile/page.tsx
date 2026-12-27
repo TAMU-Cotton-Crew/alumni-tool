@@ -360,7 +360,7 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <main className="flex-1 flex items-center justify-center bg-white">
+      <main className="flex-1 flex items-center justify-center px-4 py-20">
         <p className="text-xl text-gray-700">Loading your profile...</p>
       </main>
     );
@@ -382,13 +382,13 @@ export default function ProfilePage() {
     handleChange("hometown", serializeHometown({ ...home, ...patch }));
 
   return (
-    <main className="flex-1 bg-white px-4 py-10">
-      <a href="/home" className="inline-block mb-4 text-maroon-700 underline font-medium">
+    <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-12">
+      <a href="/home" className="link-back mb-6">
         ← Back to menu
       </a>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-maroon-700">My Profile</h1>
-        <p className="text-gray-600 text-lg mt-2">
+        <h1 className="page-title-left">My Profile</h1>
+        <p className="page-lead mt-4">
           Keep your professional information updated! All fields are optional.
         </p>
       </div>
@@ -398,22 +398,22 @@ export default function ProfilePage() {
       )}
 
       {/* Classification / Status Selection */}
-      <section className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+      <section className="card mb-8">
+        <h2 className="card-title mb-3">
           Current Academic / Professional Status
         </h2>
-        <p className="text-gray-600 mb-4">
+        <p className="card-hint mb-4">
           Updating your status unlocks options specific to current students or
           alumni.
         </p>
         <div>
-          <label className="block text-lg font-medium text-gray-800 mb-1">
+          <label className="field-label">
             Status
           </label>
           <select
             value={form.classification}
             onChange={(e) => handleChange("classification", e.target.value)}
-            className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3"
+            className="field-input"
           >
             <option value="Student">Student</option>
             <option value="Alumni">Alumni</option>
@@ -424,7 +424,7 @@ export default function ProfilePage() {
         <button
           onClick={(e) => handleSave(e, "Status")}
           disabled={saving === "Status"}
-          className="flex justify-start gap-2 mt-4 bg-maroon-700 text-white px-6 py-3 rounded-md hover:bg-maroon-800 disabled:opacity-60"
+          className="btn-primary mt-6"
         >
           {saving === "Status" ? "Saving..." : "Save Changes"}
         </button>
@@ -435,9 +435,9 @@ export default function ProfilePage() {
       </section>
 
       {/* Login emails */}
-      <section className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Login Emails</h2>
-        <p className="text-gray-600 mb-4">
+      <section className="card mb-8">
+        <h2 className="card-title mb-3">Login Emails</h2>
+        <p className="card-hint mb-4">
           Add a backup email in case you lose access to your main one. You can
           log in with either email. Login codes and password resets are always
           sent to your main email.
@@ -445,16 +445,16 @@ export default function ProfilePage() {
 
         <div className="flex flex-col gap-4">
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Main Email
             </label>
-            <p className="w-full text-lg text-gray-700 bg-gray-100 border-2 border-gray-300 rounded-md p-3">
+            <p className="field-input bg-gray-100 text-gray-600">
               {mainEmail}
             </p>
           </div>
 
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Backup Email
             </label>
             <input
@@ -462,20 +462,20 @@ export default function ProfilePage() {
               value={backupEmail}
               onChange={(e) => setBackupEmail(e.target.value)}
               maxLength={254}
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
               placeholder="e.g. yourname@gmail.com"
             />
           </div>
         </div>
 
-        <div className="flex gap-3 mt-4">
+        <div className="flex flex-wrap gap-3 mt-4">
           <button
             onClick={() => saveBackupEmail(backupEmail)}
             disabled={
               savingBackup ||
               backupEmail.trim().toLowerCase() === savedBackupEmail
             }
-            className="bg-maroon-700 text-white px-6 py-3 rounded-md hover:bg-maroon-800 disabled:opacity-60"
+            className="btn-primary"
           >
             {savingBackup ? "Saving..." : "Save Backup Email"}
           </button>
@@ -483,7 +483,7 @@ export default function ProfilePage() {
             <button
               onClick={() => saveBackupEmail("")}
               disabled={savingBackup}
-              className="px-6 py-3 rounded-md border-2 border-gray-400 text-gray-800 hover:bg-gray-50 disabled:opacity-60"
+              className="btn-quiet"
             >
               Remove
             </button>
@@ -499,8 +499,8 @@ export default function ProfilePage() {
       </section>
 
       {/* Degrees */}
-      <section className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">My Degrees</h2>
+      <section className="card mb-8">
+        <h2 className="card-title mb-5">My Degrees</h2>
 
         {degrees.length === 0 ? (
           <p className="text-lg text-gray-600 mb-4">No degrees on file yet.</p>
@@ -516,7 +516,7 @@ export default function ProfilePage() {
                 </span>
                 <button
                   onClick={() => handleDeleteDegree(d.id)}
-                  className="text-red-600 underline text-base font-medium"
+                  className="link-danger"
                 >
                   Remove
                 </button>
@@ -531,7 +531,7 @@ export default function ProfilePage() {
 
         <div className="flex flex-col gap-4">
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Degree Level
             </label>
             <select
@@ -542,7 +542,7 @@ export default function ProfilePage() {
                   degree_level: e.target.value,
                 }))
               }
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             >
               <option value="Undergraduate">Undergraduate</option>
               <option value="Graduate">Graduate</option>
@@ -550,7 +550,7 @@ export default function ProfilePage() {
             </select>
           </div>
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Degree / Major (Texas A&M)
             </label>
             <select
@@ -561,7 +561,7 @@ export default function ProfilePage() {
                   degree_name: e.target.value,
                 }))
               }
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             >
               <option value="">-- Select Texas A&M Degree Program --</option>
               {TAMU_DEGREES.map((deg) => (
@@ -574,7 +574,7 @@ export default function ProfilePage() {
           {newDegree.degree_name === "Other" && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-lg font-medium text-gray-800 mb-1">
+                <label className="field-label">
                   Degree Name
                 </label>
                 <input
@@ -584,12 +584,12 @@ export default function ProfilePage() {
                     setOtherDegree((prev) => ({ ...prev, name: e.target.value }))
                   }
                   maxLength={100}
-                  className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+                  className="field-input"
                   placeholder="e.g. Agricultural Engineering"
                 />
               </div>
               <div>
-                <label className="block text-lg font-medium text-gray-800 mb-1">
+                <label className="field-label">
                   Degree Type
                 </label>
                 <select
@@ -597,7 +597,7 @@ export default function ProfilePage() {
                   onChange={(e) =>
                     setOtherDegree((prev) => ({ ...prev, type: e.target.value }))
                   }
-                  className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3"
+                  className="field-input"
                 >
                   {DEGREE_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -609,7 +609,7 @@ export default function ProfilePage() {
             </div>
           )}
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Year Conferred
             </label>
             <input
@@ -621,7 +621,7 @@ export default function ProfilePage() {
                   year_conferred: e.target.value,
                 }))
               }
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
               placeholder="e.g. 2005"
             />
           </div>
@@ -629,7 +629,7 @@ export default function ProfilePage() {
             type="button"
             onClick={handleAddDegree}
             disabled={addingDegree}
-            className="text-lg font-semibold bg-gray-800 text-white rounded-md py-3 hover:bg-gray-900 disabled:opacity-60"
+            className="btn-primary"
           >
             {addingDegree ? "Adding..." : "Add Degree"}
           </button>
@@ -638,13 +638,13 @@ export default function ProfilePage() {
 
       {/* Student information (replaces Employment for students) */}
       {isStudent && (
-        <section className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+        <section className="card mb-8">
+          <h2 className="card-title mb-5">
             Student Information
           </h2>
           <div className="flex flex-col gap-4">
             <div>
-              <label className="block text-lg font-medium text-gray-800 mb-1">
+              <label className="field-label">
                 Major
               </label>
               <select
@@ -659,7 +659,7 @@ export default function ProfilePage() {
                     handleChange("major", v);
                   }
                 }}
-                className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3"
+                className="field-input"
               >
                 <option value="">-- Select your major --</option>
                 {MAJOR_OPTIONS.map((d) => (
@@ -676,13 +676,13 @@ export default function ProfilePage() {
                     value={otherMajor.name}
                     onChange={(e) => setOtherMajor(e.target.value, otherMajor.type)}
                     maxLength={100}
-                    className="col-span-2 w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+                    className="col-span-2 field-input"
                     placeholder="Major name"
                   />
                   <select
                     value={otherMajor.type}
                     onChange={(e) => setOtherMajor(otherMajor.name, e.target.value)}
-                    className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3"
+                    className="field-input"
                   >
                     {DEGREE_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -695,7 +695,7 @@ export default function ProfilePage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-lg font-medium text-gray-800 mb-1">
+                <label className="field-label">
                   Expected Graduation Year
                 </label>
                 <input
@@ -705,20 +705,20 @@ export default function ProfilePage() {
                   onChange={(e) =>
                     handleChange("grad_year", e.target.value.replace(/\D/g, "").slice(0, 4))
                   }
-                  className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+                  className="field-input"
                   placeholder="e.g. 2027"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-lg font-medium text-gray-800 mb-1">
+              <label className="field-label">
                 Country of Origin
               </label>
               <select
                 value={home.country}
                 onChange={(e) => setHome({ country: e.target.value, state: "", city: "", zip: "" })}
-                className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3"
+                className="field-input"
               >
                 <option value="">Select Country</option>
                 {countries.map((c) => (
@@ -732,13 +732,13 @@ export default function ProfilePage() {
             {home.country === "United States" && (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-lg font-medium text-gray-800 mb-1">
+                  <label className="field-label">
                     Home State
                   </label>
                   <select
                     value={home.state}
                     onChange={(e) => setHome({ state: e.target.value, city: "" })}
-                    className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3"
+                    className="field-input"
                   >
                     <option value="">Select State</option>
                     {usStates.map((st) => (
@@ -749,14 +749,14 @@ export default function ProfilePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-lg font-medium text-gray-800 mb-1">
+                  <label className="field-label">
                     Home City
                   </label>
                   <select
                     value={home.city}
                     onChange={(e) => setHome({ city: e.target.value })}
                     disabled={!home.state}
-                    className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3 disabled:bg-gray-100"
+                    className="field-input"
                   >
                     <option value="">Select City</option>
                     {hometownCities.map((c) => (
@@ -767,7 +767,7 @@ export default function ProfilePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-lg font-medium text-gray-800 mb-1">
+                  <label className="field-label">
                     Home ZIP Code
                   </label>
                   <input
@@ -775,7 +775,7 @@ export default function ProfilePage() {
                     inputMode="numeric"
                     value={home.zip}
                     onChange={(e) => setHome({ zip: e.target.value.replace(/[^\d-]/g, "").slice(0, 10) })}
-                    className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+                    className="field-input"
                     placeholder="e.g. 77801"
                   />
                 </div>
@@ -786,7 +786,7 @@ export default function ProfilePage() {
           <button
             onClick={(e) => handleSave(e, "Student")}
             disabled={saving === "Student"}
-            className="flex w-fit justify-start gap-2 mt-4 bg-maroon-700 text-white px-6 py-3 rounded-md hover:bg-maroon-800 disabled:opacity-60"
+            className="btn-primary mt-6"
           >
             {saving === "Student" ? "Saving..." : "Save Changes"}
           </button>
@@ -799,13 +799,13 @@ export default function ProfilePage() {
       {/* Employment (alumni & friends) */}
       {!isStudent && (
         <>
-      <section className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
+      <section className="card mb-8">
+        <h2 className="card-title mb-5">
           Current Employment
         </h2>
         <div className="flex flex-col gap-4">
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Company
             </label>
             <input
@@ -813,7 +813,7 @@ export default function ProfilePage() {
               list="company-options"
               value={form.company}
               onChange={(e) => handleChange("company", e.target.value)}
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
               placeholder="Start typing to search existing companies..."
             />
             <datalist id="company-options">
@@ -823,18 +823,18 @@ export default function ProfilePage() {
             </datalist>
           </div>
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Job Title
             </label>
             <input
               type="text"
               value={form.job_title}
               onChange={(e) => handleChange("job_title", e.target.value)}
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             />
           </div>
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Industry Category
             </label>
             <select
@@ -842,7 +842,7 @@ export default function ProfilePage() {
               onChange={(e) =>
                 handleChange("industry_category", e.target.value)
               }
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             >
               <option value="">-- Select an Industry --</option>
               {INDUSTRY_CATEGORIES.map((cat) => (
@@ -854,7 +854,7 @@ export default function ProfilePage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
-              <label className="block text-lg font-medium text-gray-800 mb-1">
+              <label className="field-label">
                 Work Country
               </label>
               <select
@@ -868,7 +868,7 @@ export default function ProfilePage() {
                     handleChange("work_zipcode", '');
                   }
                 }}
-                className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+                className="field-input"
               >
                 <option value="">Select Country</option>
                 {countries.map((country) => (
@@ -881,7 +881,7 @@ export default function ProfilePage() {
             <div>
               {form.work_country === "United States" && (
                 <div>
-                  <label className="block text-lg font-medium text-gray-800 mb-1">
+                  <label className="field-label">
                     Work State
                   </label>
                   <select
@@ -904,7 +904,7 @@ export default function ProfilePage() {
                         setCities([]);
                       }
                     }}
-                    className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3"
+                    className="field-input"
                   >
                     <option value="">Select State</option>
                     {usStates.map((state) => (
@@ -918,7 +918,7 @@ export default function ProfilePage() {
               )}
             </div>
             <div>
-              <label className="block text-lg font-medium text-gray-800 mb-1">
+              <label className="field-label">
                 Work City
               </label>
               {form.work_country === "United States"? (
@@ -926,7 +926,7 @@ export default function ProfilePage() {
                   value={form.work_city}
                   onChange={(e) => handleChange("work_city", e.target.value)}
                   disabled={form.work_state === ""}
-                  className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3 disabled:bg-gray-100"
+                  className="field-input"
                 >
                   <option value="">Select City</option>
                   {cities.map((city) => (
@@ -940,14 +940,14 @@ export default function ProfilePage() {
                   type="text"
                   value={form.work_city}
                   onChange={(e) => handleChange("work_city", e.target.value)}
-                  className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+                  className="field-input"
                   placeholder="City"
                 />
               )}
             </div>
             {form.work_country === "United States" && (
               <div>
-                <label className="block text-lg font-medium text-gray-800 mb-1">
+                <label className="field-label">
                   Zip Code
                 </label>
                 <input
@@ -955,7 +955,7 @@ export default function ProfilePage() {
                   value={form.work_zipcode}
                   onChange={(e) => handleChange("work_zipcode", e.target.value)}
                   maxLength={10}
-                  className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+                  className="field-input"
                   placeholder="e.g. 77843"
                 />
               </div>
@@ -965,7 +965,7 @@ export default function ProfilePage() {
           <button
             onClick={(e) => handleSave(e, "Employment")}
             disabled={saving === "Employment"}
-            className="flex w-fit justify-start gap-2 mt-4 bg-maroon-700 text-white px-6 py-3 rounded-md hover:bg-maroon-800 disabled:opacity-60"
+            className="btn-primary mt-6"
           >
             {saving === "Employment" ? "Saving..." : "Save Changes"}
           </button>
@@ -979,26 +979,26 @@ export default function ProfilePage() {
       )}
 
       {/* Professional Networking */}
-      <section className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
+      <section className="card mb-8">
+        <h2 className="card-title mb-5">
           Professional Networking
         </h2>
         <div>
-          <label className="block text-lg font-medium text-gray-800 mb-1">
+          <label className="field-label">
             LinkedIn Profile URL
           </label>
           <input
             type="url"
             value={form.linkedin_url}
             onChange={(e) => handleChange("linkedin_url", e.target.value)}
-            className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+            className="field-input"
             placeholder="https://linkedin.com/in/yourname"
           />
 
           <button
             onClick={(e) => handleSave(e, "Networking")}
             disabled={saving === "Networking"}
-            className="flex justify-start gap-2 mt-4 bg-maroon-700 text-white px-6 py-3 rounded-md hover:bg-maroon-800 disabled:opacity-60"
+            className="btn-primary mt-6"
           >
             {saving === "Networking" ? "Saving..." : "Save Changes"}
           </button>
@@ -1010,11 +1010,11 @@ export default function ProfilePage() {
       </section>
 
       {/* BAEN Community Portal: interests and networking goals */}
-      <section className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-1">
+      <section className="card mb-8">
+        <h2 className="card-title mb-3">
           Areas of Interest
         </h2>
-        <p className="text-gray-600 mb-4">
+        <p className="card-hint mb-4">
           Select all that apply. These help match your connection requests with
           people who share your interests.
         </p>
@@ -1026,10 +1026,10 @@ export default function ProfilePage() {
           columns={3}
         />
 
-        <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-1">
+        <h2 className="card-title mt-10 mb-3">
           What are you looking to gain from this network?
         </h2>
-        <p className="text-gray-600 mb-4">Select all that apply.</p>
+        <p className="card-hint mb-4">Select all that apply.</p>
         <MultiSelectChecklist
           options={NETWORKING_GOALS}
           selected={form.networking_goals}
@@ -1041,7 +1041,7 @@ export default function ProfilePage() {
         <button
           onClick={(e) => handleSave(e, "Connect")}
           disabled={saving === "Connect"}
-          className="flex w-fit justify-start gap-2 mt-4 bg-maroon-700 text-white px-6 py-3 rounded-md hover:bg-maroon-800 disabled:opacity-60"
+          className="btn-primary mt-6"
         >
           {saving === "Connect" ? "Saving..." : "Save Changes"}
         </button>
@@ -1051,14 +1051,14 @@ export default function ProfilePage() {
       </section>
 
       {/* Dynamic Section: Alumni Opportunities VS Student Career Options */}
-      <section className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-8">
+      <section className="card mb-8">
         {isAlumni ? (
           <>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="card-title mb-5">
               BAEN Department Involvement & Opportunities
             </h2>
             <div className="flex flex-col gap-3">
-              <label className="block text-lg font-medium text-gray-800 mb-1">
+              <label className="field-label">
                 Please select any areas of interest.
               </label>
               <label className="flex items-center gap-3 text-lg text-gray-800">
@@ -1142,11 +1142,11 @@ export default function ProfilePage() {
           </>
         ) : (
           <>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="card-title mb-5">
               Student Career Interests
             </h2>
             <div className="flex flex-col gap-3">
-              <label className="block text-lg font-medium text-gray-800 mb-1">
+              <label className="field-label">
                 Select all that apply:
               </label>
               <label className="flex items-center gap-3 text-lg text-gray-800">
@@ -1189,7 +1189,7 @@ export default function ProfilePage() {
         <button
           onClick={(e) => handleSave(e, "Engagement")}
           disabled={saving === "Engagement"}
-          className="flex justify-start mt-4 gap-2 bg-maroon-700 text-white px-6 py-3 rounded-md hover:bg-maroon-800 disabled:opacity-60"
+          className="btn-primary mt-6"
         >
           {saving === "Engagement" ? "Saving..." : "Save Changes"}
         </button>
@@ -1202,7 +1202,7 @@ export default function ProfilePage() {
       <div className="flex justify-center mt-10 mb-6">
         <button
           onClick={handleLogout}
-          className="text-red-600 text-lg font-medium underline"
+          className="btn-outline"
         >
           Log Out
         </button>

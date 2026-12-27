@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
-/* Texas A&M colors: maroon #500000 and white */
+/* Look and feel shared with the BAEN Connect Gateway (ArcGIS Hub site):
+   maroon #500000 on white, Oswald display type, rounded white cards,
+   outline "pill" buttons and a full maroon footer. */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1f2933;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Avenir Next", var(--font-body), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-oswald), Arial, Helvetica, sans-serif;
 }
 
 /* Maroon scale: use as bg-maroon-700, text-maroon-700, hover:bg-maroon-800, etc. */
@@ -25,20 +27,118 @@
   --color-maroon-700: #500000;
   --color-maroon-800: #3c0000;
   --color-maroon-900: #2a0000;
+  --color-ink: #2c3e50;
+  --color-muted: #5b6876;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  /* Maroon glow behind white hero text, same as the Gateway banner */
+  .hero-glow {
+    text-shadow: 0 0 3px rgba(80, 0, 0, 0.8), 0 0 8px rgba(80, 0, 0, 0.4);
+  }
+  .hero-glow-strong {
+    text-shadow: 2px 2px 4px rgba(80, 0, 0, 0.8), 0 0 10px rgba(80, 0, 0, 0.5);
+  }
+
+  /* ---------- Page headings (like "Our Sites" on the Gateway) ---------- */
+  .page-title {
+    @apply text-center text-3xl sm:text-4xl font-black text-maroon-700 tracking-tight;
+  }
+  .page-title::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 4px;
+    margin: 14px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #500000, #8f2b2b);
+  }
+  .page-title-left {
+    @apply text-3xl sm:text-4xl font-black text-maroon-700 tracking-tight;
+  }
+  .page-title-left::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 4px;
+    margin-top: 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #500000, #8f2b2b);
+  }
+  .page-lead {
+    @apply text-lg text-muted;
+  }
+
+  /* ---------- Cards (like the Gateway's "Our Sites" cards) ---------- */
+  .card {
+    @apply bg-white rounded-[22px] border border-black/5 p-5 sm:p-8;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.1);
+  }
+  .card-title {
+    @apply text-xl sm:text-2xl font-extrabold text-ink tracking-[0.01em];
+  }
+  .card-title::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: #500000;
+  }
+  .card-hint {
+    @apply text-base text-muted;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 sm:px-8 py-3 text-lg font-bold transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 sm:px-8 py-3 text-lg font-bold transition-colors disabled:opacity-60 disabled:cursor-not-allowed bg-maroon-700 text-white hover:bg-maroon-800;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 sm:px-8 py-3 text-lg font-bold transition-colors disabled:opacity-60 disabled:cursor-not-allowed border-2 border-maroon-700 bg-white text-maroon-700 hover:bg-maroon-50;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 sm:px-8 py-3 text-lg font-bold transition-colors disabled:opacity-60 disabled:cursor-not-allowed border-2 border-gray-300 bg-white text-gray-800 hover:bg-gray-50;
+  }
+  .btn-block {
+    @apply w-full;
+  }
+
+  /* ---------- Links ---------- */
+  .link {
+    @apply font-bold text-maroon-700 underline-offset-4 hover:underline;
+  }
+  .link-back {
+    @apply inline-flex items-center gap-1 font-bold text-maroon-700 underline-offset-4 hover:underline;
+  }
+  .link-danger {
+    @apply font-semibold text-red-700 underline-offset-4 hover:underline;
+  }
+
+  /* ---------- Form fields ---------- */
+  .field-label {
+    @apply block text-base font-semibold text-ink mb-1.5;
+  }
+  .field-input {
+    @apply w-full text-lg text-gray-900 placeholder:text-gray-400 bg-white border-[1.5px] border-gray-300 rounded-xl px-4 py-3 transition-colors disabled:bg-gray-100 disabled:text-gray-600;
+  }
 }
 
 /* Maroon focus ring on form fields and maroon checkboxes */
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 2px solid #500000;
-  outline-offset: 1px;
+  outline: 3px solid rgba(80, 0, 0, 0.18);
+  outline-offset: 0;
   border-color: #500000;
 }
 

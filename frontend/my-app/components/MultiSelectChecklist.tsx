@@ -10,7 +10,9 @@ interface Props {
   columns?: 1 | 2 | 3;
 }
 
-// Checkbox list for picking any number of options, with an optional search box
+// Checkbox list for picking any number of options, with an optional search box.
+// Long (searchable) lists show the picks as removable chips, and on phones the
+// list scrolls inside its own box so the page doesn't become one long column.
 export default function MultiSelectChecklist({
   options,
   selected,
@@ -33,6 +35,10 @@ export default function MultiSelectChecklist({
   const gridCols =
     columns === 3 ? "sm:grid-cols-3" : columns === 2 ? "sm:grid-cols-2" : "";
 
+  const listBox = searchable
+    ? "max-h-[22rem] overflow-y-auto rounded-xl border-[1.5px] border-gray-200 p-3 sm:max-h-none sm:overflow-visible sm:border-0 sm:p-0"
+    : "";
+
   return (
     <div>
       {searchable && (
@@ -41,27 +47,47 @@ export default function MultiSelectChecklist({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search..."
-          className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3 mb-3"
+          className="field-input mb-3"
         />
       )}
       {selected.length > 0 && (
         <p className="text-sm text-gray-600 mb-2">{selected.length} selected</p>
       )}
-      <div className={`grid grid-cols-1 ${gridCols} gap-2`}>
-        {visible.map((option) => (
-          <label key={option} className="flex items-center gap-3 text-lg text-gray-800">
-            <input
-              type="checkbox"
-              checked={selected.includes(option)}
-              onChange={() => toggle(option)}
-              className="w-5 h-5"
-            />
-            {option}
-          </label>
-        ))}
-        {visible.length === 0 && (
-          <p className="text-gray-600">No matches for &ldquo;{query}&rdquo;.</p>
-        )}
+      {searchable && selected.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-3">
+          {selected.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => toggle(s)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-maroon-50 px-3 py-1.5 text-sm font-semibold text-maroon-700 hover:bg-maroon-100"
+              aria-label={`Remove ${s}`}
+            >
+              {s} <span aria-hidden>×</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={listBox}>
+        <div className={`grid grid-cols-1 ${gridCols} gap-x-4 gap-y-0.5`}>
+          {visible.map((option) => (
+            <label
+              key={option}
+              className="flex items-center gap-3 py-1.5 text-lg text-gray-800 cursor-pointer"
+            >
+              <input
+                type="checkbox"
+                checked={selected.includes(option)}
+                onChange={() => toggle(option)}
+                className="w-5 h-5 shrink-0"
+              />
+              {option}
+            </label>
+          ))}
+          {visible.length === 0 && (
+            <p className="text-gray-600">No matches for &ldquo;{query}&rdquo;.</p>
+          )}
+        </div>
       </div>
     </div>
   );

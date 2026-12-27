@@ -16,11 +16,15 @@ var {
 const SALT_ROUNDS = 12;
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
 
+// Must match frontend/my-app/lib/industries.ts exactly (same names). An interest
+// on the website but missing here is rejected by the Portal and dropped on profile save.
 const INDUSTRY_CATEGORIES = [
+  "Agriculture",
   "Air Quality",
   "Bioenergy",
   "Construction",
   "Consulting",
+  "Cotton Ginning",
   "Data Analytics",
   "Educator",
   "Electrician",
@@ -926,12 +930,14 @@ router.get("/portal/recipient-count", async (req, res) => {
 function readPortalSelections(body) {
   const { alumniId, interests, state, goals } = body;
   if (!alumniId) return { error: "Please log in again." };
-  if (
-    !Array.isArray(interests) ||
-    interests.length === 0 ||
-    !interests.every((i) => INDUSTRY_CATEGORIES.includes(i))
-  ) {
+  if (!Array.isArray(interests) || interests.length === 0) {
     return { error: "Please choose at least one area of interest." };
+  }
+  const unknown = interests.filter((i) => !INDUSTRY_CATEGORIES.includes(i));
+  if (unknown.length > 0) {
+    // Usually means frontend/my-app/lib/industries.ts and INDUSTRY_CATEGORIES are out of sync
+    console.warn("Portal: unrecognized areas of interest:", unknown);
+    return { error: `We don't recognize this area of interest: ${unknown.join(", ")}. Please refresh the page and try again.` };
   }
   const location = typeof state === "string" ? state.trim() : "";
   if (!location || location.length > 60) {

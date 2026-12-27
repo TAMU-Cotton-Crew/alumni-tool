@@ -51,7 +51,7 @@ function ResetPasswordForm() {
         <p className="text-xl text-green-700 mb-6">{message}</p>
         <a
           href="/login"
-          className="inline-block text-xl font-semibold bg-maroon-700 text-white rounded-md py-3 px-8 hover:bg-maroon-800"
+          className="btn-primary"
         >
           Go to Log In
         </a>
@@ -62,7 +62,7 @@ function ResetPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div>
-        <label className="block text-lg font-medium text-gray-800 mb-1">
+        <label className="field-label">
           New Password
         </label>
         <input
@@ -70,11 +70,11 @@ function ResetPasswordForm() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full text-lg text-gray-900 border-2 border-gray-400 rounded-md p-3"
+          className="field-input"
         />
       </div>
       <div>
-        <label className="block text-lg font-medium text-gray-800 mb-1">
+        <label className="field-label">
           Confirm New Password
         </label>
         <input
@@ -82,14 +82,14 @@ function ResetPasswordForm() {
           required
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
-          className="w-full text-lg text-gray-900 border-2 border-gray-400 rounded-md p-3"
+          className="field-input"
         />
       </div>
       {error && <p className="text-red-600 text-lg font-medium">{error}</p>}
       <button
         type="submit"
         disabled={submitting}
-        className="w-full text-xl font-semibold bg-maroon-700 text-white rounded-md py-3 hover:bg-maroon-800 disabled:opacity-60"
+        className="btn-primary btn-block"
       >
         {submitting ? "Saving..." : "Set New Password"}
       </button>
@@ -99,9 +99,9 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center mb-8 text-maroon-700">
+    <main className="flex-1 flex items-center justify-center px-4 py-14">
+      <div className="card w-full max-w-md">
+        <h1 className="page-title mb-8">
           Reset Password
         </h1>
         <Suspense

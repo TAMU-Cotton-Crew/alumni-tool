@@ -105,7 +105,7 @@ export default function ConnectionsPage() {
     return (
       <div
         key={r.id}
-        className="rounded-xl shadow-md border border-gray-200 p-6"
+        className="card"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <p className="text-sm text-gray-600">
@@ -144,14 +144,14 @@ export default function ConnectionsPage() {
             <button
               onClick={() => respond(r.id, "accept")}
               disabled={busyId === r.id}
-              className="bg-maroon-700 text-white px-6 py-3 rounded-md font-semibold hover:bg-maroon-800 disabled:opacity-60"
+              className="btn-primary"
             >
               {busyId === r.id ? "Working..." : "Connect"}
             </button>
             <button
               onClick={() => respond(r.id, "decline")}
               disabled={busyId === r.id}
-              className="px-6 py-3 rounded-md border-2 border-gray-400 text-gray-800 hover:bg-gray-50 disabled:opacity-60"
+              className="btn-quiet"
             >
               Not right now
             </button>
@@ -176,18 +176,18 @@ export default function ConnectionsPage() {
   };
 
   return (
-    <main className="flex-1 bg-white px-4 py-10">
+    <main className="flex-1 px-4 py-12">
       <div className="w-full max-w-3xl mx-auto">
         <a
           href="/home"
-          className="inline-block mb-4 text-maroon-700 underline font-medium"
+          className="link-back mb-6"
         >
           ← Back to menu
         </a>
-        <h1 className="text-3xl font-bold text-maroon-700">
+        <h1 className="page-title-left">
           BAEN Connections Proposals
         </h1>
-        <p className="text-lg text-gray-700 mt-2 mb-8">
+        <p className="page-lead mt-4 mb-10">
           BAEN members who&apos;d like to connect with alumni and friends in
           your area. Their names stay private until you choose{" "}
           <strong>Connect</strong>; then we&apos;ll introduce you both by email.
@@ -212,7 +212,7 @@ export default function ConnectionsPage() {
 
             {answered.length > 0 && (
               <>
-                <h2 className="text-2xl font-bold text-gray-900 mt-6">
+                <h2 className="card-title mt-6">
                   Past Requests
                 </h2>
                 {answered.map(renderCard)}

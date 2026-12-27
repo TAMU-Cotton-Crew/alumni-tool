@@ -194,18 +194,18 @@ export default function Login() {
 
   if (step === "mfa") {
     return (
-      <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-        <div className="w-full max-w-md">
-          <h1 className="text-3xl font-bold text-center mb-4 text-maroon-700">
+      <main className="flex-1 flex items-center justify-center px-4 py-14">
+        <div className="card w-full max-w-md">
+          <h1 className="page-title mb-6">
             Enter Your Code
           </h1>
-          <p className="text-lg text-gray-700 text-center mb-8">
+          <p className="page-lead text-center mb-8">
             We sent a login code to your email. It may take a minute to arrive.
           </p>
 
           <form onSubmit={handleMfaSubmit} className="flex flex-col gap-5">
             <div>
-              <label className="block text-lg font-medium text-gray-800 mb-1">
+              <label className="field-label">
                 Login Code
               </label>
               <input
@@ -213,7 +213,7 @@ export default function Login() {
                 required
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                className="w-full text-2xl text-gray-800 tracking-widest text-center border-2 border-gray-400 rounded-md p-3 uppercase"
+                className="field-input text-2xl tracking-[0.3em] text-center uppercase"
                 placeholder="XXXXXXXXXXXX"
                 maxLength={12}
               />
@@ -226,7 +226,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full text-xl font-semibold bg-maroon-700 text-white rounded-md py-3 hover:bg-maroon-800 disabled:opacity-60"
+              className="btn-primary btn-block"
             >
               {submitting ? "Checking..." : "Log In"}
             </button>
@@ -239,7 +239,7 @@ export default function Login() {
                 setCode("");
                 setError(null);
               }}
-              className="text-maroon-700 underline font-medium"
+              className="link"
             >
               Start Over
             </button>
@@ -250,9 +250,9 @@ export default function Login() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center mb-8 text-maroon-700">
+    <main className="flex-1 flex items-center justify-center px-4 py-14">
+      <div className="card w-full max-w-md">
+        <h1 className="page-title mb-8">
           Log In
         </h1>
 
@@ -261,7 +261,7 @@ export default function Login() {
           className="flex flex-col gap-5"
         >
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Email Address
             </label>
             <p className="text-sm text-gray-600 mb-1">
@@ -272,12 +272,12 @@ export default function Login() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full text-gray-900 text-lg border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             />
           </div>
 
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Password
             </label>
             <input
@@ -285,14 +285,14 @@ export default function Login() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full text-lg text-gray-900 border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             />
           </div>
 
           {isLimited && (
             <div
               role="alert"
-              className="rounded-md border-2 border-amber-500 bg-amber-50 p-4"
+              className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-5"
             >
               <p className="text-lg font-semibold text-amber-900">
                 Sign-ins are temporarily limited
@@ -311,7 +311,7 @@ export default function Login() {
               {resendStatus === "sent" ? (
                 <div
                   role="status"
-                  className="rounded-md border-2 border-green-600 bg-green-50 p-4"
+                  className="rounded-2xl border-2 border-green-600 bg-green-50 p-5"
                 >
                   <p className="text-lg font-semibold text-green-800">
                     ✓ Verification email sent
@@ -346,7 +346,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={submitting || isLimited}
-            className="w-full text-xl font-semibold bg-maroon-700 text-white rounded-md py-3 hover:bg-maroon-800 disabled:opacity-60"
+            className="btn-primary btn-block"
           >
             {submitting ? "Checking..." : "Continue"}
           </button>
@@ -355,7 +355,7 @@ export default function Login() {
         <p className="text-center text-lg mt-4 text-gray-700">
           <a
             href="/forgot-password"
-            className="text-maroon-700 underline font-medium"
+            className="link"
           >
             Forgot your password?
           </a>
@@ -363,7 +363,7 @@ export default function Login() {
 
         <p className="text-center text-lg mt-4 text-gray-700">
           Don't have an account?{" "}
-          <a href="/signup" className="text-maroon-700 underline font-medium">
+          <a href="/signup" className="link">
             Sign Up
           </a>
         </p>

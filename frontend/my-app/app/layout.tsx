@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Nunito_Sans, Oswald } from "next/font/google";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Oswald matches the Gateway's display type. The Gateway's body font is
+// Avenir Next; it's used when installed, with Nunito Sans as the close web fallback.
+const oswald = Oswald({
+  variable: "--font-oswald",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Nunito_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
@@ -25,23 +29,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${oswald.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <header className="bg-maroon-700 text-white">
-          <div className="max-w-6xl mx-auto px-4 py-3 flex items-baseline gap-3">
-            <a href="/" className="text-xl font-bold tracking-wide">
-              BAEN Community
-            </a>
-            <span className="hidden sm:inline text-sm text-maroon-100">
-              Biological &amp; Agricultural Engineering · Texas A&amp;M University
-            </span>
-          </div>
-        </header>
+      <body className="min-h-full flex flex-col bg-white">
+        <SiteHeader />
         {children}
-        <footer className="border-t-4 border-maroon-700 bg-white py-4 text-center text-sm text-gray-600">
-          Department of Biological &amp; Agricultural Engineering · Texas A&amp;M University
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );

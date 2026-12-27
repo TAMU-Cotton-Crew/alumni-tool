@@ -58,14 +58,14 @@ export default function SignUp() {
 
   if (signupComplete && emailLimited) {
     return (
-      <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-        <div className="w-full max-w-md text-center">
-          <h1 className="text-3xl font-bold text-maroon-700 mb-4">
+      <main className="flex-1 flex items-center justify-center px-4 py-14">
+        <div className="card w-full max-w-md text-center">
+          <h1 className="page-title mb-6">
             Account Created
           </h1>
           <div
             role="alert"
-            className="rounded-md border-2 border-amber-500 bg-amber-50 p-4 text-left"
+            className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-5 text-left"
           >
             <p className="text-lg font-semibold text-amber-900">
               We couldn&apos;t send your verification email yet
@@ -91,9 +91,9 @@ export default function SignUp() {
 
   if (signupComplete) {
     return (
-      <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-        <div className="w-full max-w-md text-center">
-          <h1 className="text-3xl font-bold text-maroon-700 mb-4">
+      <main className="flex-1 flex items-center justify-center px-4 py-14">
+        <div className="card w-full max-w-md text-center">
+          <h1 className="page-title mb-6">
             Check Your Email
           </h1>
           <p className="text-xl text-gray-700">
@@ -106,21 +106,21 @@ export default function SignUp() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center mb-8 text-maroon-700">
+    <main className="flex-1 flex items-center justify-center px-4 py-14">
+      <div className="card w-full max-w-md">
+        <h1 className="page-title mb-8">
           Create Your Account
         </h1>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               I am a...
             </label>
             <select
               value={form.classification}
               onChange={(e) => handleChange("classification", e.target.value)}
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             >
               <option value="Alumni">Alumni</option>
               <option value="Student">
@@ -131,7 +131,7 @@ export default function SignUp() {
           </div>
 
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               First Name
             </label>
             <input
@@ -139,11 +139,11 @@ export default function SignUp() {
               required
               value={form.firstName}
               onChange={(e) => handleChange("firstName", e.target.value)}
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             />
           </div>
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Last Name
             </label>
             <input
@@ -151,12 +151,12 @@ export default function SignUp() {
                 required
                 value={form.lastName}
                 onChange={(e) => handleChange("lastName", e.target.value)}
-                className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+                className="field-input"
             />
           </div>
 
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Email Address
             </label>
             <input
@@ -164,11 +164,11 @@ export default function SignUp() {
               required
               value={form.email}
               onChange={(e) => handleChange("email", e.target.value)}
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             />
           </div>
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Password
             </label>
             <input
@@ -176,12 +176,12 @@ export default function SignUp() {
               required
               value={form.password}
               onChange={(e) => handleChange("password", e.target.value)}
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             />
           </div>
 
           <div>
-            <label className="block text-lg font-medium text-gray-800 mb-1">
+            <label className="field-label">
               Confirm Password
             </label>
             <input
@@ -189,7 +189,7 @@ export default function SignUp() {
               required
               value={form.confirmPassword}
               onChange={(e) => handleChange("confirmPassword", e.target.value)}
-              className="w-full text-lg text-gray-900 placeholder:text-gray-500 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             />
           </div>
 
@@ -198,7 +198,7 @@ export default function SignUp() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full text-xl font-semibold bg-maroon-700 text-white rounded-md py-3 mt-2 hover:bg-maroon-800 disabled:opacity-60"
+            className="btn-primary btn-block mt-2"
           >
             {submitting ? "Creating Account..." : "Create Account"}
           </button>
@@ -206,7 +206,7 @@ export default function SignUp() {
 
         <p className="text-center text-lg mt-6 text-gray-700">
           Already have an account?{" "}
-          <a href="/login" className="text-maroon-700 underline font-medium">
+          <a href="/login" className="link">
             Log In
           </a>
         </p>

@@ -36,6 +36,18 @@ export default function PortalPage() {
   const [options, setOptions] = useState<MessageOption[]>([]);
   const [messageId, setMessageId] = useState<string | null>(null);
   const [loadingOptions, setLoadingOptions] = useState(false);
+  // Selections the shown messages were written for. Send stays off until the
+  // messages match the current picks, so what's sent is always what's on screen.
+  const [optionsKey, setOptionsKey] = useState("");
+  const [optionsError, setOptionsError] = useState<string | null>(null);
+  const [profileError, setProfileError] = useState<string | null>(null);
+
+  // Interests saved on the profile (null until loaded). Portal picks only change
+  // this request unless the person presses "Save Interests to Profile".
+  const [profileInterests, setProfileInterests] = useState<string[] | null>(null);
+  const [savingInterests, setSavingInterests] = useState(false);
+  const [interestsSaved, setInterestsSaved] = useState(false);
+  const [saveInterestsError, setSaveInterestsError] = useState<string | null>(null);
 
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -66,17 +78,27 @@ export default function PortalPage() {
       { cache: "no-store" },
     )
       .then((p) => {
+        setProfileInterests((p.interests ?? []).filter((i) => INDUSTRY_CATEGORIES.includes(i)));
         setInterests((cur) => (cur.length ? cur : (p.interests ?? []).filter((i) => INDUSTRY_CATEGORIES.includes(i))));
         setGoals((cur) => (cur.length ? cur : (p.networking_goals ?? []).filter((g) => NETWORKING_GOALS.includes(g))));
       })
-      .catch(() => {});
+      .catch(() => {
+        setProfileError(
+          "We couldn't load the interests saved on your profile. Please refresh the page, or pick them below.",
+        );
+      });
   }, [router]);
 
   // Rebuild the suggested messages whenever the selections change
   const ready = interests.length > 0 && location !== "" && goals.length > 0;
+  const selectionKey = JSON.stringify([interests, location, goals]);
+  const optionsCurrent = ready && optionsKey === selectionKey;
   useEffect(() => {
     if (!alumniId || !ready) {
       setOptions([]);
+      setOptionsKey("");
+      setOptionsError(null);
+      setLoadingOptions(false);
       return;
     }
     let cancelled = false;
@@ -90,11 +112,18 @@ export default function PortalPage() {
         .then((d) => {
           if (cancelled) return;
           setOptions(d.options);
+          setOptionsKey(selectionKey);
+          setOptionsError(null);
           // Keep their pick if that style still exists
           setMessageId((cur) => (d.options.some((o) => o.id === cur) ? cur : null));
         })
-        .catch(() => {
-          if (!cancelled) setOptions([]);
+        .catch((err) => {
+          if (cancelled) return;
+          setOptions([]);
+          setOptionsKey("");
+          setOptionsError(
+            err instanceof Error ? err.message : "We couldn't write suggested messages. Please try again.",
+          );
         })
         .finally(() => {
           if (!cancelled) setLoadingOptions(false);
@@ -103,8 +132,9 @@ export default function PortalPage() {
     return () => {
       cancelled = true;
       clearTimeout(timer);
+      setLoadingOptions(false);
     };
-  }, [alumniId, ready, interests, location, goals]);
+  }, [alumniId, ready, interests, location, goals, selectionKey]);
 
   // Re-count possible connections whenever the location changes
   useEffect(() => {
@@ -135,6 +165,38 @@ export default function PortalPage() {
   }, [alumniId, location]);
 
 
+  const sameList = (a: string[], b: string[]) =>
+    a.length === b.length && a.every((x) => b.includes(x));
+  const interestsChanged =
+    profileInterests !== null && !sameList(interests, profileInterests);
+
+  const changeInterests = (next: string[]) => {
+    setInterests(next);
+    setInterestsSaved(false);
+    setSaveInterestsError(null);
+  };
+
+  const saveInterestsToProfile = async () => {
+    if (!alumniId || interests.length === 0) return;
+    setSavingInterests(true);
+    setSaveInterestsError(null);
+    try {
+      await fetchJson(`/api/alumni/${alumniId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ interests }),
+      });
+      setProfileInterests(interests);
+      setInterestsSaved(true);
+    } catch (err) {
+      setSaveInterestsError(
+        err instanceof Error ? err.message : "We couldn't save your interests. Please try again.",
+      );
+    } finally {
+      setSavingInterests(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -154,6 +216,10 @@ export default function PortalPage() {
     }
     if (goals.length === 0) {
       setError("Please choose what you're looking to gain from this network.");
+      return;
+    }
+    if (!optionsCurrent) {
+      setError("Your suggested messages are still updating. Please wait a moment.");
       return;
     }
     if (!messageId) {
@@ -197,9 +263,9 @@ export default function PortalPage() {
   // ---- After sending ----
   if (result) {
     return (
-      <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-        <div className="w-full max-w-xl text-center">
-          <h1 className="text-3xl font-bold text-maroon-700 mb-4">
+      <main className="flex-1 flex items-center justify-center px-4 py-14">
+        <div className="card w-full max-w-xl text-center">
+          <h1 className="page-title mb-6">
             BAEN Community Portal
           </h1>
           <div
@@ -246,19 +312,19 @@ export default function PortalPage() {
 
   // ---- Proposal form ----
   return (
-    <main className="flex-1 bg-white px-4 py-10">
+    <main className="flex-1 px-4 py-12">
       <div className="w-full max-w-3xl mx-auto">
         <a
           href="/home"
-          className="inline-block mb-4 text-maroon-700 underline font-medium"
+          className="link-back mb-6"
         >
           ← Back to menu
         </a>
-        <h1 className="text-3xl font-bold text-maroon-700">
+        <h1 className="page-title-left">
           BAEN Community Portal
         </h1>
 
-        <p className="text-lg text-gray-700 mt-2 mb-8">
+        <p className="page-lead mt-4 mb-10">
           Tell us what you&apos;re looking for, choose a message, and
           we&apos;ll send your connection request to BAEN alumni and friends
           in your location of interest who have offered to connect.
@@ -275,23 +341,55 @@ export default function PortalPage() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-8">
           {/* Interests */}
-          <section className="rounded-xl shadow-md border border-gray-200 p-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-1">
+          <section className="card">
+            <h2 className="card-title mb-3">
               Areas of Interest
             </h2>
-            <p className="text-gray-600 mb-4">Select all that apply.</p>
+            <p className="card-hint mb-4">
+              Select all that apply. We start with the interests on your
+              profile; changes here only apply to this request unless you save
+              them to your profile.
+            </p>
+            {profileError && (
+              <p role="alert" className="mb-4 font-medium text-red-700">{profileError}</p>
+            )}
             <MultiSelectChecklist
               options={INDUSTRY_CATEGORIES}
               selected={interests}
-              onChange={setInterests}
+              onChange={changeInterests}
               searchable
               columns={2}
             />
+            {(interestsChanged || interestsSaved || saveInterestsError) && (
+              <div className="mt-5 flex flex-wrap items-center gap-3" aria-live="polite">
+                {interestsChanged && (
+                  <button
+                    type="button"
+                    onClick={saveInterestsToProfile}
+                    disabled={savingInterests || interests.length === 0}
+                    className="btn-outline"
+                  >
+                    {savingInterests ? "Saving..." : "Save Interests to Profile"}
+                  </button>
+                )}
+                {interestsChanged && interests.length === 0 && (
+                  <p className="text-sm text-gray-600">
+                    Pick at least one interest to save it to your profile.
+                  </p>
+                )}
+                {interestsSaved && !interestsChanged && (
+                  <p className="font-medium text-green-700">✓ Saved to your profile</p>
+                )}
+                {saveInterestsError && (
+                  <p role="alert" className="font-medium text-red-700">{saveInterestsError}</p>
+                )}
+              </div>
+            )}
           </section>
 
           {/* Location */}
-          <section className="rounded-xl shadow-md border border-gray-200 p-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-1">
+          <section className="card">
+            <h2 className="card-title mb-3">
               Location of Interest
             </h2>
             <p
@@ -315,7 +413,7 @@ export default function PortalPage() {
             <select
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full text-lg text-gray-900 bg-white border-2 border-gray-400 rounded-md p-3"
+              className="field-input"
             >
               <option value="">-- Select a State/Location --</option>
               {ANY_LOCATION.map((loc) => (
@@ -330,11 +428,11 @@ export default function PortalPage() {
           </section>
 
           {/* Networking goals */}
-          <section className="rounded-xl shadow-md border border-gray-200 p-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-1">
+          <section className="card">
+            <h2 className="card-title mb-3">
               What are you looking to gain from this network?
             </h2>
-            <p className="text-gray-600 mb-4">Select all that apply.</p>
+            <p className="card-hint mb-4">Select all that apply.</p>
             <MultiSelectChecklist
               options={NETWORKING_GOALS}
               selected={goals}
@@ -344,11 +442,11 @@ export default function PortalPage() {
           </section>
 
           {/* Choose a message */}
-          <section className="rounded-xl shadow-md border border-gray-200 p-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-1">
+          <section className="card">
+            <h2 className="card-title mb-3">
               Choose your connection message
             </h2>
-            <p className="text-gray-600 mb-4">
+            <p className="card-hint mb-4">
               We write these from your profile and the choices above. Pick the
               one that fits you best. Alumni won&apos;t see your name until they
               choose to connect.
@@ -360,11 +458,20 @@ export default function PortalPage() {
                 looking for to see suggested messages.
               </p>
             )}
-            {ready && loadingOptions && options.length === 0 && (
-              <p className="text-gray-700">Writing suggestions...</p>
+            {ready && optionsError && (
+              <p role="alert" className="font-medium text-red-700">{optionsError}</p>
+            )}
+            {ready && !optionsError && !optionsCurrent && (
+              <p className="text-gray-700" aria-live="polite">
+                {options.length ? "Updating suggestions to match your choices..." : "Writing suggestions..."}
+              </p>
             )}
 
-            <div className="flex flex-col gap-3" role="radiogroup">
+            <div
+              className={`flex flex-col gap-3 transition-opacity ${optionsCurrent ? "" : "opacity-50 pointer-events-none"}`}
+              role="radiogroup"
+              aria-busy={!optionsCurrent}
+            >
               {options.map((o) => (
                 <label
                   key={o.id}
@@ -394,7 +501,7 @@ export default function PortalPage() {
           {limitNotice && (
             <div
               role="alert"
-              className="rounded-md border-2 border-amber-500 bg-amber-50 p-4"
+              className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-5"
             >
               <p className="text-lg font-semibold text-amber-900">
                 Emails are temporarily limited
@@ -407,8 +514,8 @@ export default function PortalPage() {
           <div>
             <button
               type="submit"
-              disabled={sending || recipientCount === 0 || locationCount === 0 || !messageId}
-              className="w-full sm:w-auto text-xl font-semibold bg-maroon-700 text-white rounded-md px-8 py-3 hover:bg-maroon-800 disabled:opacity-60"
+              disabled={sending || recipientCount === 0 || locationCount === 0 || !messageId || !optionsCurrent}
+              className="btn-primary w-full sm:w-auto"
             >
               {sending ? "Sending..." : "Send Proposal"}
             </button>

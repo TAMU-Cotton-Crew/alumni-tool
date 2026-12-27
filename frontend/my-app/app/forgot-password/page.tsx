@@ -29,9 +29,9 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="flex-1 flex items-center justify-center bg-white px-4 py-10">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center mb-8 text-maroon-700">
+    <main className="flex-1 flex items-center justify-center px-4 py-14">
+      <div className="card w-full max-w-md">
+        <h1 className="page-title mb-8">
           Forgot Password
         </h1>
 
@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div>
-              <label className="block text-lg font-medium text-gray-800 mb-1">
+              <label className="field-label">
                 Email Address
               </label>
               <input
@@ -48,13 +48,13 @@ export default function ForgotPasswordPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full text-lg text-gray-900 border-2 border-gray-400 rounded-md p-3"
+                className="field-input"
               />
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="w-full text-xl font-semibold bg-maroon-700 text-white rounded-md py-3 hover:bg-maroon-800 disabled:opacity-60"
+              className="btn-primary btn-block"
             >
               {submitting ? "Sending..." : "Send Reset Link"}
             </button>
@@ -62,7 +62,7 @@ export default function ForgotPasswordPage() {
         )}
 
         <p className="text-center text-lg mt-6 text-gray-700">
-          <a href="/login" className="text-maroon-700 underline font-medium">
+          <a href="/login" className="link">
             Back to Log In
           </a>
         </p>

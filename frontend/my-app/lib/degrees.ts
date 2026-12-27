@@ -144,11 +144,18 @@ export const TAMU_DEGREES = [
   // Public Health
   "Public Health (B.S.)",
 
-  "Other",
+    //Worth considering degrees from other colleges as an option when someone selects other.
 ];
 
 // Degree types for the "Other" option
+//Need to add different Associate Degree Options
 export const DEGREE_TYPES = [
+    "A.A.",
+    "A.S.",
+    "A.A.S.",
+    "A.A.A.",
+    "A.G.S",
+    "A.F.A.",
   "B.S.",
   "B.A.",
   "B.B.A.",

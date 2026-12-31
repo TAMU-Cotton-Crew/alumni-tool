@@ -78,7 +78,7 @@ export default function HomeMenu() {
           </a>
 
           <a href="/portal" className={cardClass}>
-            <p className="card-title">BAEN Community Portal</p>
+            <p className="card-title">BAEN Connect Portal</p>
             <p className="card-hint mt-3">
               Tell us what you&apos;re looking for and send a connection
               request to BAEN alumni and friends.

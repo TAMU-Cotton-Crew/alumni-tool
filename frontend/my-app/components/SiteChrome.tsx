@@ -19,7 +19,7 @@ export function SiteHeader() {
             href={GATEWAY_URL}
             className="inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline"
           >
-            <span aria-hidden>←</span> BAEN Connect Gateway
+            <span aria-hidden>←</span> BAEN Community
           </a>
           <a
             href="https://baen.tamu.edu/"
@@ -62,7 +62,7 @@ export function SiteHeader() {
             href="/"
             className="font-display uppercase text-lg sm:text-xl font-medium tracking-[0.25em] sm:tracking-[0.3em]"
           >
-            BAEN Community
+            BAEN Connect
           </Link>
         </div>
       </div>

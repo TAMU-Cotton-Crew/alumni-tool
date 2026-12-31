@@ -266,7 +266,7 @@ export default function PortalPage() {
       <main className="flex-1 flex items-center justify-center px-4 py-14">
         <div className="card w-full max-w-xl text-center">
           <h1 className="page-title mb-6">
-            BAEN Community Portal
+            BAEN Connect Portal
           </h1>
           <div
             role="status"
@@ -321,7 +321,7 @@ export default function PortalPage() {
           ← Back to menu
         </a>
         <h1 className="page-title-left">
-          BAEN Community Portal
+          BAEN Connect Portal
         </h1>
 
         <p className="page-lead mt-4 mb-10">

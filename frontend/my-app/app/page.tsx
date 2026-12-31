@@ -2,7 +2,7 @@ export default function Home() {
   return (
     <main className="flex-1 flex flex-col">
       {/* Hero copied from the Gateway's banner: Scoates Hall photo, white Arial
-          lettering with a soft maroon glow, "Community" in place of "Connect". */}
+          lettering with a soft maroon glow. */}
       <section
         className="relative flex items-center justify-center bg-maroon-700 bg-cover bg-center text-white text-center px-4 py-16 min-h-[560px] sm:min-h-[680px] md:min-h-[760px]"
         style={{
@@ -20,11 +20,8 @@ export default function Home() {
             Department of Biological and Agricultural Engineering
           </p>
           <h1 className="hero-glow-strong uppercase font-bold leading-none whitespace-nowrap mt-7 sm:mt-9 text-[clamp(28px,8.6vw,96px)]">
-            BAEN Community
+            BAEN Connect
           </h1>
-          <p className="hero-glow-strong uppercase font-light mt-2 sm:mt-3 text-[clamp(28px,5vw,52px)] tracking-[0.2em] sm:tracking-[10px]">
-            Gateway
-          </p>
           <div className="mx-auto mt-7 mb-6 sm:mt-9 sm:mb-8 h-1 w-40 sm:w-[220px] bg-white" />
           <p className="uppercase font-light text-sm sm:text-[28px] tracking-[0.18em] sm:tracking-[6px]">
             Connect • Discover • Grow
